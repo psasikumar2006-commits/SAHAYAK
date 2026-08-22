@@ -130,3 +130,54 @@ code{background:#edf2f5;padding:2px 5px;border-radius:5px}
 .google-btn:hover{
   background:#f7fafc;
 }
+
+.ocr-box{
+  margin:20px 0;
+  padding:18px;
+  border:1px dashed var(--line);
+  border-radius:16px;
+  background:#f8fbfd;
+}
+
+.ocr-box p{
+  margin:6px 0 14px;
+}
+
+.ocr-upload{
+  display:inline-block;
+  cursor:pointer;
+  text-align:center;
+}
+
+.ocr-upload:hover{
+  background:#f1f7fa;
+}
+
+.ocr-results{
+  margin:20px 0;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+}
+
+.ocr-results h2{
+  margin-top:0;
+}
+
+.ocr-result-row{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.ocr-result-row span{
+  color:var(--muted);
+}
+
+.ocr-result-row strong{
+  text-align:right;
+  word-break:break-word;
+}

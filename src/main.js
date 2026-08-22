@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import './styles.css';
+import { createWorker } from 'tesseract.js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -546,7 +547,7 @@ function servicesView() {
 
 function formView() {
   const s = services[state.service];
-  const [key, label, hi, simple] = s.fields[state.step];
+  const [key, label] = s.fields[state.step];
 
 const question = fieldQuestion(s.fields[state.step]);
   const value = state.answers[key] || '';
@@ -558,6 +559,81 @@ const question = fieldQuestion(s.fields[state.step]);
       <span class="eyebrow">STEP ${state.step+1} OF ${s.fields.length}</span>
       <h1>${esc(question)}</h1>
       <button id="listenQuestion" class="listen">🔊 ${t('listen')}</button>
+      <div class="ocr-box">
+  <div>
+    <strong>📄 Auto-fill from document</strong>
+    <p class="muted">
+      Upload or take a photo of a document to extract information automatically.
+    </p>
+  </div>
+
+  <label class="secondary ocr-upload">
+    📷 Upload / Take Photo
+    <input
+      id="documentInput"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      hidden
+    />
+  </label>
+
+  <p id="ocrStatus" class="voice-status" aria-live="polite"></p>
+</div>
+${state.ocrFields ? `
+  <div class="ocr-results">
+    <h2>Information detected</h2>
+
+    ${state.ocrFields.fullName ? `
+      <div class="ocr-result-row">
+        <span>Full name</span>
+        <strong>${esc(state.ocrFields.fullName)}</strong>
+      </div>
+    ` : ''}
+
+    ${state.ocrFields.address ? `
+      <div class="ocr-result-row">
+        <span>Address</span>
+        <strong>${esc(state.ocrFields.address)}</strong>
+      </div>
+    ` : ''}
+    ${state.ocrFields.dob ? `
+  <div class="ocr-result-row">
+    <span>Date of birth</span>
+    <strong>${esc(state.ocrFields.dob)}</strong>
+  </div>
+` : ''}
+
+    ${state.ocrFields.phone ? `
+      <div class="ocr-result-row">
+        <span>Mobile number</span>
+        <strong>${esc(state.ocrFields.phone)}</strong>
+      </div>
+    ` : ''}
+
+    ${state.ocrFields.aadhaar ? `
+      <div class="ocr-result-row">
+        <span>Aadhaar number</span>
+        <strong>${esc(state.ocrFields.aadhaar)}</strong>
+      </div>
+    ` : ''}
+
+    <p class="muted">
+      Please check the detected information before using it.
+    </p>
+
+    ${state.ocrFields.dob ? `
+  <div class="ocr-result-row">
+    <span>Date of birth</span>
+    <strong>${esc(state.ocrFields.dob)}</strong>
+  </div>
+` : ''}
+
+    <button id="useOcrBtn" class="primary">
+      Use these details
+    </button>
+  </div>
+` : ''}
       <div class="answer-row">
         <input id="answerInput" value="${esc(value)}" placeholder="${esc(fieldPlaceholder(s.fields[state.step]))}" aria-label="${esc(question)}" autocomplete="off" />
         <button id="voiceAnswer" class="primary mic" aria-label="Start voice input">🎤</button>
@@ -710,11 +786,157 @@ function bindCommon() {
   });
 }
 
+function extractDocumentFields(text) {
+  const fields = {};
+
+  const cleanText = text
+    .replace(/\r/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .trim();
+
+  // Detect Aadhaar number
+  const aadhaarMatch = cleanText.match(/\b\d{4}\s?\d{4}\s?\d{4}\b/);
+
+  if (aadhaarMatch) {
+    fields.aadhaar = aadhaarMatch[0].replace(/\s/g, '');
+  }
+
+  // Detect Indian mobile number
+  const mobileMatch = cleanText.match(
+    /(?:\+91[\s-]?)?[6-9]\d{9}\b/
+  );
+
+  if (mobileMatch) {
+    fields.phone = mobileMatch[0]
+      .replace(/\D/g, '')
+      .slice(-10);
+  }
+
+  // Detect name from common Aadhaar-style layout.
+  const lines = cleanText
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  const nameIndex = lines.findIndex(line =>
+    /^(name|नाम|ಹೆಸರು)\s*[:\-]/i.test(line)
+  );
+
+  if (nameIndex !== -1) {
+    fields.fullName = lines[nameIndex]
+      .replace(/^(name|नाम|ಹೆಸರು)\s*[:\-]\s*/i, '')
+      .trim();
+  } else {
+    const possibleName = lines.find(line =>
+      /^[A-Za-z][A-Za-z .'-]{2,49}$/.test(line) &&
+      !/aadhaar/i.test(line) &&
+      !/male|female/i.test(line)
+    );
+
+    if (possibleName) {
+      fields.fullName = possibleName;
+    }
+  }
+
+  // Detect address from an explicit label.
+  const addressIndex = lines.findIndex(line =>
+    /^(address|पता|ವಿಳಾಸ)\s*[:\-]/i.test(line)
+  );
+  if (!fields.address) {
+  const possibleAddress = lines.find(line =>
+    /,/.test(line) &&
+    line.length >= 8 &&
+    !/aadhaar/i.test(line) &&
+    !/male|female/i.test(line) &&
+    !/^\d{4}\s?\d{4}\s?\d{4}$/.test(line)
+  );
+
+  if (possibleAddress) {
+    fields.address = possibleAddress;
+  }
+}
+
+  if (addressIndex !== -1) {
+    fields.address = lines[addressIndex]
+      .replace(/^(address|पता|ವಿಳಾಸ)\s*[:\-]\s*/i, '')
+      .trim();
+  }
+  // Detect date of birth
+const dobMatch = cleanText.match(
+  /(?:date\s*of\s*birth|dob|जन्म\s*तिथि|ಜನ್ಮ\s*ದಿನಾಂಕ)?\s*[:\-]?\s*(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4})/i
+);
+
+if (dobMatch) {
+  fields.dob = dobMatch[1].replace(/\./g, '/').replace(/-/g, '/');
+}
+
+  return fields;
+}
+
 function bindForm() {
   const s = services[state.service];
   const [key,label] = s.fields[state.step];
   const question = fieldQuestion(s.fields[state.step]);
   const input = document.querySelector('#answerInput');
+  const documentInput = document.querySelector('#documentInput');
+
+documentInput?.addEventListener('change', async () => {
+  const file = documentInput.files?.[0];
+
+  if (!file) return;
+
+  const status = document.querySelector('#ocrStatus');
+
+  status.textContent = 'Reading document...';
+
+  try {
+    const worker = await createWorker('eng');
+
+    const result = await worker.recognize(file);
+
+    const text = result.data.text;
+
+    await worker.terminate();
+
+    console.log('OCR TEXT:', text);
+    console.log('ABOUT TO EXTRACT FIELDS');
+    const detectedFields = extractDocumentFields(text);
+
+console.log('DETECTED FIELDS:', detectedFields);
+state.ocrFields = detectedFields;
+render();
+
+    status.textContent = 'Document read successfully.';
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Could not read the document. Please try again.';
+  }
+});
+document.querySelector('#useOcrBtn')?.addEventListener('click', () => {
+  const fields = state.ocrFields;
+
+  if (!fields) return;
+
+  if (fields.fullName) {
+    state.answers.fullName = fields.fullName;
+  }
+
+  if (fields.phone) {
+    state.answers.phone = fields.phone;
+  }
+
+  if (fields.address) {
+    state.answers.address = fields.address;
+  }
+
+  if (fields.dob) {
+  state.answers.dob = fields.dob;
+}
+
+  state.ocrFields = null;
+
+  render();
+});
   document.querySelector('#listenQuestion')?.addEventListener('click', () => speak(input.closest('.form-card').querySelector('h1').textContent));
   document.querySelector('#voiceAnswer')?.addEventListener('click', () => listenForAnswer());
   document.querySelector('#explainBtn')?.addEventListener('click', () => {
