@@ -524,6 +524,32 @@ function homeView() {
       <div class="section-head"><h2>${t('services')}</h2><button data-page="services" class="link-btn">View all →</button></div>
       <div class="cards">${serviceCard('scholarship')}${serviceCard('income')}</div>
     </section>
+    <section class="section">
+  <div class="section-head">
+    <h2>🤖 Sahayak AI Assistant</h2>
+  </div>
+
+  <div class="chatbot-card">
+    <div id="chatMessages" class="chat-messages">
+      <div class="chat-message bot">
+        <strong>Sahayak</strong>
+        <p>Hello! I'm Sahayak. How can I help you with digital services today?</p>
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <input
+        id="chatInput"
+        type="text"
+        placeholder="Ask Sahayak anything..."
+        autocomplete="off"
+      />
+      <button id="chatSendBtn" class="primary">Send</button>
+    </div>
+
+    <p id="chatStatus" class="voice-status" aria-live="polite"></p>
+  </div>
+</section>
   </main>`;
 }
 
@@ -769,6 +795,131 @@ function bindCommon() {
   talk?.addEventListener('click', () => startRequestVoice());
   document.querySelector('#requestBtn')?.addEventListener('click', () => handleRequest(document.querySelector('#requestInput').value));
   document.querySelector('#requestInput')?.addEventListener('keydown', e => { if(e.key==='Enter') handleRequest(e.currentTarget.value); });
+  document.querySelector('#chatSendBtn')?.addEventListener('click', sendChatMessage);
+
+document.querySelector('#chatInput')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    sendChatMessage();
+  }
+});
+async function sendChatMessage() {
+  const input = document.querySelector('#chatInput');
+  const messages = document.querySelector('#chatMessages');
+  const status = document.querySelector('#chatStatus');
+
+  if (!input || !messages) return;
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  // Show user's message
+  messages.insertAdjacentHTML(
+    'beforeend',
+    `<div class="chat-message user">
+      <strong>You</strong>
+      <p>${esc(message)}</p>
+    </div>`
+  );
+
+  input.value = '';
+
+  status.textContent = 'Sahayak is thinking...';
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      'clever-handler',
+      {
+        body: {
+          message: message
+        }
+      }
+    );
+    console.log('CHAT RESPONSE:', data);
+console.log('CHAT ERROR:', error);
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data?.reply) {
+      throw new Error('No reply received.');
+    }
+
+    const replyId = `chatReply-${Date.now()}`;
+
+messages.insertAdjacentHTML(
+  'beforeend',
+  `<div class="chat-message bot">
+    <strong>Sahayak</strong>
+
+    <div id="${replyId}" class="chat-text">
+      ${formatChatMessage(data.reply)}
+    </div>
+
+    <button
+      class="listen-chat-btn secondary"
+      data-reply-id="${replyId}"
+      type="button"
+    >
+      🔊 Listen
+    </button>
+  </div>`
+);
+document
+  .querySelector(`[data-reply-id="${replyId}"]`)
+  ?.addEventListener('click', () => {
+    const replyElement = document.querySelector(`#${replyId}`);
+
+    if (!replyElement) return;
+
+    const text = replyElement.innerText;
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang =
+      state.language === 'hi'
+        ? 'hi-IN'
+        : state.language === 'kn'
+          ? 'kn-IN'
+          : 'en-IN';
+
+    speechSynthesis.speak(utterance);
+  });
+
+    status.textContent = '';
+
+    messages.scrollTop = messages.scrollHeight;
+
+  } catch (error) {
+    console.error('Chatbot error:', error);
+
+    status.textContent = 'Unable to connect to Sahayak AI. Please try again.';
+  }
+}
+function formatChatMessage(text) {
+  let html = esc(text);
+
+  html = html.replace(/\\\*\\\*(.*?)\\\*\\\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+  html = html.replace(/^\\### (.*)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^### (.*)$/gm, '<h3>$1</h3>');
+
+  html = html.replace(/^\\---$/gm, '<hr>');
+  html = html.replace(/^---$/gm, '<hr>');
+
+  html = html.replace(/^\\\* (.*)$/gm, '<li>$1</li>');
+  html = html.replace(/^\* (.*)$/gm, '<li>$1</li>');
+
+  html = html.replace(/\\(\d+)\. /g, '$1. ');
+
+  html = html.replace(/\n/g, '<br>');
+
+  return html;
+}
 
   if (state.page === 'form') bindForm();
   if (state.page === 'review') document.querySelector('#reviewBack').onclick = () => { state.page='form'; state.step=services[state.service].fields.length-1; render(); };
