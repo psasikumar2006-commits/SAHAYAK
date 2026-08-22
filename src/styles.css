@@ -99,3 +99,34 @@ code{background:#edf2f5;padding:2px 5px;border-radius:5px}
   .mic{width:100%}
   .review-list div{grid-template-columns:1fr;gap:5px}
 }
+.oauth-divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:20px 0;
+  color:var(--muted);
+  font-size:.85rem;
+  font-weight:700;
+}
+
+.oauth-divider::before,
+.oauth-divider::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:var(--line);
+}
+
+.google-btn{
+  width:100%;
+  padding:.8rem 1.15rem;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  font-weight:800;
+}
+
+.google-btn:hover{
+  background:#f7fafc;
+}

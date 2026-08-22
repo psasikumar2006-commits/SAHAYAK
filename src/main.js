@@ -471,6 +471,15 @@ function authView() {
       </label>` : ''}
       <p id="authError" class="error" role="alert"></p>
       <button id="authSubmit" class="primary full">${signup ? t('create') : t('login')}</button>
+      ${!signup ? `
+  <div class="oauth-divider">
+    <span>OR</span>
+  </div>
+
+  <button id="googleAuth" class="google-btn" type="button">
+    🌐 Continue with Google
+  </button>
+` : ''}
       ${!signup ? `<button id="forgotBtn" class="link-btn">${t('forgot')}</button>` : ''}
       <p class="switch">${signup ? t('haveAccount') : t('noAccount')}
         <button id="switchAuth" class="link-btn">${signup ? t('login') : t('signup')}</button>
@@ -875,6 +884,27 @@ function bindAuth() {
       await loadUser(data.session);state.page='home';render();
     }
   });
+  document.querySelector('#googleAuth')?.addEventListener('click', async () => {
+  const error = document.querySelector('#authError');
+
+  error.textContent = '';
+
+  if (!supabase) {
+    error.textContent = t('noConfig');
+    return;
+  }
+
+  const { error: e } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (e) {
+    error.textContent = e.message;
+  }
+});
   document.querySelector('#forgotBtn')?.addEventListener('click', async ()=>{
     const email=document.querySelector('#authEmail').value.trim();
     if(!supabase){alert(t('noConfig'));return;}
