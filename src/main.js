@@ -38,7 +38,14 @@ const translations = {
     empty: 'Nothing here yet.', required: 'Please answer this question.',
     invalidEmail: 'Please enter a valid email address.',
     passwordShort: 'Password must be at least 6 characters.',
-    saved: 'Preferences saved.', noConfig: 'Supabase is not configured yet.'
+    saved: 'Preferences saved.', noConfig: 'Supabase is not configured yet.',
+    invalidName: 'Please enter a valid name using letters, spaces, hyphens or apostrophes.',
+invalidPhone: 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.',
+invalidIncome: 'Please enter your income using numbers only.',
+invalidBank: 'Please enter a valid demo bank account number with 9 to 18 digits.',
+invalidDob: 'Please enter a valid date that is not in the future.',
+invalidAddress: 'Please enter a valid address.',
+invalidAnswer: 'Please enter a valid answer.',
   },
   hi: {
     home: 'होम', services: 'सेवाएँ', profile: 'मेरी प्रोफ़ाइल', accessibility: 'सुलभता',
@@ -69,7 +76,14 @@ const translations = {
     balance: 'मौजूदा बैलेंस', recent: 'हाल के लेनदेन',
     empty: 'अभी कुछ नहीं है।', required: 'कृपया इस सवाल का जवाब दें।',
     invalidEmail: 'कृपया सही ईमेल डालें।', passwordShort: 'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।',
-    saved: 'सेटिंग सेव हो गई।', noConfig: 'Supabase अभी कॉन्फ़िगर नहीं है।'
+    saved: 'सेटिंग सेव हो गई।', noConfig: 'Supabase अभी कॉन्फ़िगर नहीं है।',
+    invalidName: 'कृपया अक्षरों, खाली जगह, हाइफ़न या एपोस्ट्रॉफी का उपयोग करके सही नाम लिखें।',
+invalidPhone: 'कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का सही मोबाइल नंबर डालें।',
+invalidIncome: 'कृपया अपनी आय केवल अंकों में डालें।',
+invalidBank: 'कृपया डेमो बैंक खाते का 9 से 18 अंकों का नंबर डालें।',
+invalidDob: 'कृपया ऐसी सही जन्म तारीख डालें जो भविष्य की न हो।',
+invalidAddress: 'कृपया सही पता डालें।',
+invalidAnswer: 'कृपया सही उत्तर डालें।',
   },
   kn: {
     home: 'ಮುಖಪುಟ', services: 'ಸೇವೆಗಳು', profile: 'ನನ್ನ ಪ್ರೊಫೈಲ್', accessibility: 'ಪ್ರವೇಶಸಾಧ್ಯತೆ',
@@ -100,7 +114,14 @@ const translations = {
     balance: 'ಪ್ರಸ್ತುತ ಬ್ಯಾಲೆನ್ಸ್', recent: 'ಇತ್ತೀಚಿನ ವ್ಯವಹಾರಗಳು',
     empty: 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.', required: 'ದಯವಿಟ್ಟು ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.',
     invalidEmail: 'ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.', passwordShort: 'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.',
-    saved: 'ಆದ್ಯತೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.', noConfig: 'Supabase ಇನ್ನೂ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ.'
+    saved: 'ಆದ್ಯತೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.', noConfig: 'Supabase ಇನ್ನೂ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ.',
+    invalidName: 'ದಯವಿಟ್ಟು ಅಕ್ಷರಗಳು, ಖಾಲಿ ಜಾಗ, ಹೈಫನ್ ಅಥವಾ ಅಪಾಸ್ಟ್ರಫಿ ಬಳಸಿ ಸರಿಯಾದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.',
+invalidPhone: 'ದಯವಿಟ್ಟು 6, 7, 8 ಅಥವಾ 9ರಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಸರಿಯಾದ 10 ಅಂಕಿಗಳ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+invalidIncome: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಆದಾಯವನ್ನು ಅಂಕಿಗಳಲ್ಲಿ ಮಾತ್ರ ನಮೂದಿಸಿ.',
+invalidBank: 'ದಯವಿಟ್ಟು 9ರಿಂದ 18 ಅಂಕಿಗಳ ಡೆಮೊ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+invalidDob: 'ದಯವಿಟ್ಟು ಭವಿಷ್ಯದ ದಿನಾಂಕವಲ್ಲದ ಸರಿಯಾದ ಜನ್ಮ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.',
+invalidAddress: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.',
+invalidAnswer: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ ಉತ್ತರವನ್ನು ನಮೂದಿಸಿ.',
   }
 };
 
@@ -108,26 +129,132 @@ const services = {
   scholarship: {
     key: 'scholarship',
     fields: [
-      ['fullName', 'Full name', 'आपका पूरा नाम क्या है?', 'Your full name'],
-      ['dob', 'Date of birth', 'आपकी जन्म तारीख क्या है?', 'Your date of birth'],
-      ['phone', 'Mobile number', 'आपका मोबाइल नंबर क्या है?', 'Your 10-digit mobile number'],
-      ['education', 'Current education level', 'आप अभी क्या पढ़ रहे हैं?', 'For example: BCA, B.Tech, Class 12'],
-      ['income', 'Annual family income', 'आपके परिवार की सालाना आय कितनी है?', 'Annual family income in rupees'],
-      ['bank', 'Bank account number (demo)', 'डेमो के लिए अपना बैंक खाता नंबर डालें।', 'Demo bank account number']
+      [
+        'fullName',
+        'Full name',
+        'आपका पूरा नाम क्या है?',
+        'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ಏನು?',
+        'For example: enter your full name.',
+        'उदाहरण: अपना पूरा नाम लिखें।',
+        'ಉದಾಹರಣೆ: ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'dob',
+        'Date of birth',
+        'आपकी जन्म तारीख क्या है?',
+        'ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕ ಏನು?',
+        'Enter your date of birth.',
+        'अपनी जन्म तारीख लिखें।',
+        'ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'phone',
+        'Mobile number',
+        'आपका मोबाइल नंबर क्या है?',
+        'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?',
+        'Enter your 10-digit mobile number.',
+        'अपना 10 अंकों का मोबाइल नंबर लिखें।',
+        'ನಿಮ್ಮ 10 ಅಂಕಿಗಳ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'education',
+        'Current education level',
+        'आप अभी क्या पढ़ रहे हैं?',
+        'ನೀವು ಈಗ ಏನು ಓದುತ್ತಿದ್ದೀರಿ?',
+        'For example: BCA, B.Tech, Class 12.',
+        'उदाहरण: BCA, B.Tech या 12वीं कक्षा।',
+        'ಉದಾಹರಣೆ: BCA, B.Tech ಅಥವಾ 12ನೇ ತರಗತಿ.'
+      ],
+      [
+        'income',
+        'Annual family income',
+        'आपके परिवार की सालाना आय कितनी है?',
+        'ನಿಮ್ಮ ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು?',
+        'Enter your annual family income in rupees.',
+        'अपने परिवार की सालाना आय रुपये में लिखें।',
+        'ನಿಮ್ಮ ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯವನ್ನು ರೂಪಾಯಿಗಳಲ್ಲಿ ನಮೂದಿಸಿ.'
+      ],
+      [
+        'bank',
+        'Bank account number (demo)',
+        'डेमो के लिए अपना बैंक खाता नंबर डालें।',
+        'ಡೆಮೊಗಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+        'Enter a demo bank account number. Do not enter a real bank password or PIN.',
+        'डेमो बैंक खाता नंबर डालें। असली बैंक पासवर्ड या PIN न डालें।',
+        'ಡೆಮೊ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ನಿಜವಾದ ಬ್ಯಾಂಕ್ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ PIN ನಮೂದಿಸಬೇಡಿ.'
+      ]
     ],
-    documents: ['Identity proof', 'Student ID', 'Income certificate', 'Previous marksheet']
+    documents: [
+      'Identity proof',
+      'Student ID',
+      'Income certificate',
+      'Previous marksheet'
+    ]
   },
+
   income: {
     key: 'income',
     fields: [
-      ['fullName', 'Full name', 'आपका पूरा नाम क्या है?', 'Your full name'],
-      ['dob', 'Date of birth', 'आपकी जन्म तारीख क्या है?', 'Your date of birth'],
-      ['phone', 'Mobile number', 'आपका मोबाइल नंबर क्या है?', 'Your 10-digit mobile number'],
-      ['address', 'Residential address', 'आपका रहने का पता क्या है?', 'The address where you currently live'],
-      ['income', 'Annual income', 'आपकी सालाना आय कितनी है?', 'Annual income in rupees'],
-      ['occupation', 'Occupation', 'आप क्या काम करते हैं?', 'Your work or occupation']
+      [
+        'fullName',
+        'Full name',
+        'आपका पूरा नाम क्या है?',
+        'ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ಏನು?',
+        'For example: enter your full name.',
+        'उदाहरण: अपना पूरा नाम लिखें।',
+        'ಉದಾಹರಣೆ: ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'dob',
+        'Date of birth',
+        'आपकी जन्म तारीख क्या है?',
+        'ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕ ಏನು?',
+        'Enter your date of birth.',
+        'अपनी जन्म तारीख लिखें।',
+        'ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'phone',
+        'Mobile number',
+        'आपका मोबाइल नंबर क्या है?',
+        'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಏನು?',
+        'Enter your 10-digit mobile number.',
+        'अपना 10 अंकों का मोबाइल नंबर लिखें।',
+        'ನಿಮ್ಮ 10 ಅಂಕಿಗಳ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'address',
+        'Residential address',
+        'आपका रहने का पता क्या है?',
+        'ನಿಮ್ಮ ವಾಸದ ವಿಳಾಸ ಏನು?',
+        'Enter the address where you currently live.',
+        'जहाँ आप अभी रहते हैं, वह पता लिखें।',
+        'ನೀವು ಈಗ ವಾಸಿಸುವ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.'
+      ],
+      [
+        'income',
+        'Annual income',
+        'आपकी सालाना आय कितनी है?',
+        'ನಿಮ್ಮ ವಾರ್ಷಿಕ ಆದಾಯ ಎಷ್ಟು?',
+        'Enter your annual income in rupees.',
+        'अपनी सालाना आय रुपये में लिखें।',
+        'ನಿಮ್ಮ ವಾರ್ಷಿಕ ಆದಾಯವನ್ನು ರೂಪಾಯಿಗಳಲ್ಲಿ ನಮೂದಿಸಿ.'
+      ],
+      [
+        'occupation',
+        'Occupation',
+        'आप क्या काम करते हैं?',
+        'ನೀವು ಯಾವ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ?',
+        'Enter your work or occupation.',
+        'आप क्या काम करते हैं, वह लिखें।',
+        'ನೀವು ಮಾಡುವ ಕೆಲಸ ಅಥವಾ ಉದ್ಯೋಗವನ್ನು ನಮೂದಿಸಿ.'
+      ]
     ],
-    documents: ['Identity proof', 'Address proof', 'Income-related document']
+    documents: [
+      'Identity proof',
+      'Address proof',
+      'Income-related document'
+    ]
   }
 };
 
@@ -146,6 +273,97 @@ let state = {
 
 const root = document.querySelector('#root');
 const t = (key) => (translations[state.profile.language] || translations.en)[key] || translations.en[key] || key;
+
+const fieldQuestion = (field) => {
+  if (state.profile.language === 'hi') return field[2];
+
+  if (state.profile.language === 'kn') return field[3];
+
+  return state.profile.simple ? field[4] : field[1];
+};
+
+const fieldExplanation = (field) => {
+  if (state.profile.language === 'hi') return field[5];
+
+  if (state.profile.language === 'kn') return field[6];
+
+  return field[4];
+};
+const fieldPlaceholder = (field) => {
+  const key = field[0];
+
+  const placeholders = {
+    fullName: 'Example: Rahul Kumar',
+    dob: 'Example: 15/08/2005',
+    phone: 'Example: 9876543210',
+    education: 'Example: B.Tech Computer Science',
+    income: 'Example: 250000',
+    bank: 'Example: 123456789012',
+    address: 'Example: 12 Main Road, Bengaluru',
+    occupation: 'Example: Student'
+  };
+
+  return placeholders[key] || '';
+};
+const validateField = (field, value) => {
+  const key = field[0];
+  const trimmed = value.trim();
+
+  if (!trimmed) {
+    return 'required';
+  }
+
+  switch (key) {
+    case 'fullName':
+      if (!/^[\p{L}][\p{L} .'-]{1,49}$/u.test(trimmed)) {
+        return 'name';
+      }
+      break;
+
+    case 'phone':
+      if (!/^[6-9]\d{9}$/.test(trimmed)) {
+        return 'phone';
+      }
+      break;
+
+    case 'dob': {
+      const date = new Date(trimmed);
+      const today = new Date();
+
+      if (Number.isNaN(date.getTime()) || date > today) {
+        return 'dob';
+      }
+      break;
+    }
+
+    case 'income':
+      if (!/^\d{1,9}$/.test(trimmed)) {
+        return 'income';
+      }
+      break;
+
+    case 'bank':
+      if (!/^\d{9,18}$/.test(trimmed)) {
+        return 'bank';
+      }
+      break;
+
+    case 'address':
+      if (trimmed.length < 5 || trimmed.length > 150) {
+        return 'address';
+      }
+      break;
+
+    case 'education':
+    case 'occupation':
+      if (trimmed.length < 2 || trimmed.length > 100) {
+        return key;
+      }
+      break;
+  }
+
+  return null;
+};
 
 function esc(v='') {
   return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -320,7 +538,8 @@ function servicesView() {
 function formView() {
   const s = services[state.service];
   const [key, label, hi, simple] = s.fields[state.step];
-  const question = state.profile.language === 'hi' ? hi : state.profile.language === 'kn' ? `ನಿಮ್ಮ ${label.toLowerCase()} ಏನು?` : (state.profile.simple ? simple : label);
+
+const question = fieldQuestion(s.fields[state.step]);
   const value = state.answers[key] || '';
   const percent = Math.round(((state.step) / s.fields.length) * 100);
   return `${nav()}<main class="container narrow">
@@ -331,7 +550,7 @@ function formView() {
       <h1>${esc(question)}</h1>
       <button id="listenQuestion" class="listen">🔊 ${t('listen')}</button>
       <div class="answer-row">
-        <input id="answerInput" value="${esc(value)}" aria-label="${esc(label)}" autocomplete="off" />
+        <input id="answerInput" value="${esc(value)}" placeholder="${esc(fieldPlaceholder(s.fields[state.step]))}" aria-label="${esc(question)}" autocomplete="off" />
         <button id="voiceAnswer" class="primary mic" aria-label="Start voice input">🎤</button>
       </div>
       <p id="voiceStatus" class="voice-status" aria-live="polite">${state.listening ? t('listening') : ''}</p>
@@ -485,13 +704,14 @@ function bindCommon() {
 function bindForm() {
   const s = services[state.service];
   const [key,label] = s.fields[state.step];
+  const question = fieldQuestion(s.fields[state.step]);
   const input = document.querySelector('#answerInput');
   document.querySelector('#listenQuestion')?.addEventListener('click', () => speak(input.closest('.form-card').querySelector('h1').textContent));
   document.querySelector('#voiceAnswer')?.addEventListener('click', () => listenForAnswer());
   document.querySelector('#explainBtn')?.addEventListener('click', () => {
     const p=document.querySelector('#explanation');
     p.hidden=false;
-    p.textContent = `Simple meaning: ${s.fields[state.step][3]}.`;
+    p.textContent = `${t('simpleMeaning')}: ${fieldExplanation(s.fields[state.step])}`;
     speak(p.textContent);
   });
   document.querySelector('#prevBtn')?.addEventListener('click', () => {
@@ -499,13 +719,84 @@ function bindForm() {
   });
   document.querySelector('#formBack')?.addEventListener('click', () => { state.page='services'; state.service=null; render(); });
   document.querySelector('#nextBtn')?.addEventListener('click', () => {
-    const value=input.value.trim();
-    if(!value){ document.querySelector('#formError').textContent=t('required'); return; }
-    if(key==='phone' && !/^\d{10}$/.test(value.replace(/\s+/g,''))){ document.querySelector('#formError').textContent='Please enter a valid 10-digit mobile number.'; return; }
-    state.answers[key]=value;
-    if(state.step === s.fields.length-1) state.page='review'; else state.step++;
-    render();
-  });
+  const value = input.value.trim();
+
+  if (!value) {
+    document.querySelector('#formError').textContent = t('required');
+    return;
+  }
+
+  if (key === 'fullName') {
+    if (!/^[\p{L}][\p{L} .'-]{1,49}$/u.test(value)) {
+      document.querySelector('#formError').textContent =
+        'Please enter a valid name using letters, spaces, hyphens or apostrophes.';
+      return;
+    }
+  }
+
+  if (key === 'phone') {
+    const phone = value.replace(/\s+/g, '');
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      document.querySelector('#formError').textContent =
+        'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
+      return;
+    }
+  }
+
+  if (key === 'income') {
+    if (!/^\d{1,9}$/.test(value)) {
+      document.querySelector('#formError').textContent =
+        'Please enter your income using numbers only.';
+      return;
+    }
+  }
+
+  if (key === 'bank') {
+    if (!/^\d{9,18}$/.test(value)) {
+      document.querySelector('#formError').textContent =
+        'Please enter a valid demo bank account number with 9 to 18 digits.';
+      return;
+    }
+  }
+
+  if (key === 'dob') {
+    const date = new Date(value);
+    const today = new Date();
+
+    if (Number.isNaN(date.getTime()) || date > today) {
+      document.querySelector('#formError').textContent =
+        'Please enter a valid date that is not in the future.';
+      return;
+    }
+  }
+
+  if (key === 'address') {
+    if (value.length < 5 || value.length > 150) {
+      document.querySelector('#formError').textContent =
+        'Please enter a valid address.';
+      return;
+    }
+  }
+
+  if (key === 'education' || key === 'occupation') {
+    if (value.length < 2 || value.length > 100) {
+      document.querySelector('#formError').textContent =
+        'Please enter a valid answer.';
+      return;
+    }
+  }
+
+  state.answers[key] = value;
+
+  if (state.step === s.fields.length - 1) {
+    state.page = 'review';
+  } else {
+    state.step++;
+  }
+
+  render();
+});
 }
 
 function startService(key) {
